@@ -1,9 +1,12 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skill_bridge/core/di/di.dart';
 import 'package:skill_bridge/core/routes/routes.dart';
 import 'package:skill_bridge/features/authentication/presentation/forget_password/forget_password_screen.dart';
 import 'package:skill_bridge/features/authentication/presentation/login/login_screen.dart';
-import 'package:skill_bridge/features/authentication/presentation/register/register_screen.dart';
+import 'package:skill_bridge/features/authentication/presentation/register/check_email_verification.dart';
+import 'package:skill_bridge/features/authentication/presentation/register/email_and_password.dart';
 import 'package:skill_bridge/features/discover/presentation/discover_screen.dart';
 import 'package:skill_bridge/features/conversations_and_chats/data/models/chat_model.dart';
 import 'package:skill_bridge/features/conversations_and_chats/presentation/chat_screen/chat_screen.dart';
@@ -11,6 +14,8 @@ import 'package:skill_bridge/features/onboarding/presentation/onboarding_screen.
 import 'package:skill_bridge/features/project_management/presentation/create_project/create_project_screen.dart';
 import 'package:skill_bridge/features/project_management/presentation/project_details/project_details_screen.dart';
 import 'package:skill_bridge/features/splash/presentation/splash_screen.dart';
+import '../../features/authentication/presentation/register/contributor_data.dart';
+import '../../features/authentication/presentation/register/cubit/cubit.dart';
 import '../../features/contributor_management/data/models/collaborator_model.dart';
 import '../../features/contributor_management/presentation/contributor_details/contributor_details_screen.dart';
 import '../../features/main_layout/presentation/main_layout_screen.dart';
@@ -47,9 +52,24 @@ abstract class AppRouter {
       case Routes.registerScreen:
         return MaterialPageRoute(
           settings: settings,
-          builder: (_) => RegisterScreen(),
+          builder: (_) => EmailAndPasswordScreen(),
         );
-
+        case Routes.checkVerificationScreen:
+          return MaterialPageRoute(
+          settings: settings,
+          builder: (context) => BlocProvider.value(
+            value: (settings.arguments ?? getIt<RegisterCubit>()) as RegisterCubit,
+              child: CheckEmailVerification()
+          ),
+        );
+        case Routes.setContributorDataScreen:
+          return MaterialPageRoute(
+          settings: settings,
+          builder: (context) => BlocProvider.value(
+              value: (settings.arguments ?? getIt<RegisterCubit>()) as RegisterCubit,
+              child: ContributorData()
+          ),
+        );
       case Routes.forgetPasswordScreen:
         return MaterialPageRoute(
           settings: settings,

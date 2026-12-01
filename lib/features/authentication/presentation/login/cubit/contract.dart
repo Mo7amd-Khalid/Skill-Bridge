@@ -1,3 +1,4 @@
+
 class LoginStates{
   bool isObscured;
   bool reminderMe;
@@ -21,10 +22,23 @@ class ChangePasswordValue extends LoginActions{
   ChangePasswordValue(this.value);
 }
 class GoToRegisterScreen extends LoginActions{}
-class GoToHomeScreen extends LoginActions{}
+class LoginProcess extends LoginActions{
+  String email;
+  String password;
+  LoginProcess({required this.email,required this.password});
+
+}
 class GoToForgetPasswordScreen extends LoginActions{}
 
 sealed class LoginNavigations{}
-class NavigateToHomeScreen extends LoginNavigations{}
+class NavigateToHomeScreen extends LoginNavigations{
+  String id;
+  NavigateToHomeScreen({required this.id});
+}
 class NavigateToRegisterScreen extends LoginNavigations{}
 class NavigateToForgetPasswordScreen extends LoginNavigations{}
+class ShowFailDialog extends LoginNavigations{
+  final String message;
+  ShowFailDialog({required this.message});
+}
+class ShowLoadingDialog extends LoginNavigations{}

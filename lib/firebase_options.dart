@@ -50,19 +50,18 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyC11s74yIh1dEkT4FaK6kpPY8gPMqZ_IOE',
-    appId: '1:811523670840:android:fb9c0464396d487986b7cd',
-    messagingSenderId: '811523670840',
-    projectId: 'skillbridge-3aab3',
-    storageBucket: 'skillbridge-3aab3.firebasestorage.app',
+    apiKey: 'AIzaSyB9jszrPJClvizPM985s0JVe8TucbJ4f-g',
+    appId: '1:411575712820:android:34c6fce2aa815e2a99de61',
+    messagingSenderId: '411575712820',
+    projectId: 'skill-bridge-84ffb',
+    storageBucket: 'skill-bridge-84ffb.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCScfaKiVrt3rS-qPGoH2REvN1b-3H_wgc',
-    appId: '1:811523670840:ios:d0ae498f806388a286b7cd',
-    messagingSenderId: '811523670840',
-    projectId: 'skillbridge-3aab3',
-    storageBucket: 'skillbridge-3aab3.firebasestorage.app',
+    apiKey: 'AIzaSyAp9PpvcMfXJm0KwWtJ3A0HqXOwuNs5YBw',
+    appId: '1:411575712820:ios:5d6ef0ef9df96d7999de61',
+    messagingSenderId: '411575712820',
+    projectId: 'skill-bridge-84ffb',
+    storageBucket: 'skill-bridge-84ffb.firebasestorage.app',
     iosBundleId: 'com.example.skillBridge',
   );
 }

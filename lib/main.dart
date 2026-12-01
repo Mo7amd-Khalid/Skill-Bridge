@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:skill_bridge/core/routes/app_route.dart';
 import 'package:skill_bridge/core/routes/routes.dart';
 
+import 'core/const/keywords.dart';
 import 'core/di/di.dart';
 import 'core/theme/app_theme.dart';
 import 'firebase_options.dart';
@@ -28,7 +29,7 @@ class MyApp extends StatelessWidget {
       splitScreenMode: true,
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'Flutter Demo',
+        title: AppKeywords.appName,
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
         themeMode: ThemeMode.system,

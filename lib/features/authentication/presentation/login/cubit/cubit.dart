@@ -1,12 +1,17 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
 import 'package:skill_bridge/core/base/base_cubit.dart';
+import 'package:skill_bridge/core/base/results.dart';
+import 'package:skill_bridge/features/authentication/domain/repository/auth_repo.dart';
 import 'package:skill_bridge/features/authentication/presentation/login/cubit/contract.dart';
 
 
 @injectable
 class LoginCubit extends BaseCubit<LoginStates, LoginActions, LoginNavigations>
 {
-  LoginCubit() : super(LoginStates());
+  LoginCubit(this._authRepo) : super(LoginStates());
+
+  final AuthRepo _authRepo;
 
   @override
   Future<void> doAction(LoginActions action) async{
@@ -19,10 +24,10 @@ class LoginCubit extends BaseCubit<LoginStates, LoginActions, LoginNavigations>
         _changeReminderMe();
       case GoToRegisterScreen():
         _goToRegisterScreen();
-      case GoToHomeScreen():
-        _goToHomeScreen();
       case GoToForgetPasswordScreen():
         _goToForgetPasswordScreen();
+      case LoginProcess():
+        _loginProcess(action.email, action.password);
     }
   }
 
@@ -46,8 +51,15 @@ class LoginCubit extends BaseCubit<LoginStates, LoginActions, LoginNavigations>
     emitNavigation(NavigateToRegisterScreen());
   }
 
-  void _goToHomeScreen() {
-    emitNavigation(NavigateToHomeScreen());
+  void _loginProcess(String email, String password) async{
+    emitNavigation(ShowLoadingDialog());
+    var response = await _authRepo.login(email: email, password: password);
+    switch(response) {
+      case Success<UserCredential>():
+        emitNavigation(NavigateToHomeScreen(id: response.data!.user!.uid));
+      case Failure<UserCredential>():
+        emitNavigation(ShowFailDialog(message: response.message!));
+    }
   }
 
 }
