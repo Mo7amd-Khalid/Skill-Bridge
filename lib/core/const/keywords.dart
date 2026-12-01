@@ -19,6 +19,7 @@ abstract class AppKeywords{
   static const String messageForResendLink = "We'll send password reset instructions to this email. Check your spam folder if you don't receive it within a few minutes.?";
   static const String email = "Email";
   static const String name = "Name";
+  static const String title = "Title";
   static const String bio = "Bio";
   static const String add = "Add";
   static const String links = "Links";
@@ -32,7 +33,8 @@ abstract class AppKeywords{
   static const String addLinkErrorMessage = "Link name already exists";
   static const String hintForBio = "Write a brief about yourself...";
   static const String hintForEmail = "name@example.com";
-  static const String hintForName = "John Doe";
+  static const String hintForName = "ex:- John Doe";
+  static const String hintForTitle = "ex:- Flutter Developer";
   static const String password = "Password";
   static const String confirmationPassword = "Confirmation Password";
   static const String hintForPassword = "*************";
@@ -96,7 +98,6 @@ abstract class AppKeywords{
   static const String inviteToProject = "Invite to project";
   static const String activeAndCompletedProjects = "ACTIVE & COMPLETED PROJECTS";
   static const String createNewProject = "Create new project";
-  static const String title = "Title";
   static const String description = "Description";
   static const String writeTheTitleOfTheProject = "Write the title of the project";
   static const String writeTheDescriptionOfTheProject = "Write the description of the project";
@@ -107,8 +108,21 @@ abstract class AppKeywords{
   static const String availableContributors = "Available Contributors";
   static const String searchForContributor = "Search for contributor";
   static const String createProject = "Create project";
-
-
-
-
+  static const String pleaseWait = "Please wait...";
+  static const String registrationFailed = "Registration failed";
+  static const String tryAgain = "Try again";
+  static const String success = "Success";
+  static const String error = "Error";
+  static const String verifyYourMail = "Verify Your Mail";
+  static const String weSentAVerificationEmailToYourEmailAddress = "";
+  static String sendVerificationEmail(String email){
+    return "We sent a verification email to your email address\n$email\nPlease check your mail (inbox or spam) and click on the link to be able to login";
+  }
+  static const String resendVerificationEmail = "Resend Verification Email";
+  static const String iHaveVerifiedMyEmailAddress = "I have verified my email address";
+  static const String continueWord = "Continue";
+  static const String cancelRegistration = "Cancel Registration";
+  static const String cancelRegistrationMessage = "Are you sure you want to cancel your registration? Your account and all associated registration data will be permanently deleted.";
+  static const String cancel = "Cancel";
+  static const String resendAgain = "Resend Again After";
 }

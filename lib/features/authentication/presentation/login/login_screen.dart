@@ -9,6 +9,7 @@ import 'package:skill_bridge/core/theme/app_colors.dart';
 import 'package:skill_bridge/core/theme/app_text_styles.dart';
 import 'package:skill_bridge/features/authentication/presentation/login/cubit/contract.dart';
 import 'package:skill_bridge/features/authentication/presentation/login/cubit/cubit.dart';
+import 'package:skill_bridge/features/shared_widgets/app_dialogs.dart';
 import 'package:skill_bridge/features/shared_widgets/get_strength_of_password.dart';
 import 'package:skill_bridge/features/shared_widgets/password_requirements.dart';
 import 'package:skill_bridge/features/validation/data_validation.dart';
@@ -31,17 +32,32 @@ class _LoginScreenState extends State<LoginScreen> {
 
   final LoginCubit loginCubit = getIt();
 
-
   @override
   void initState() {
     loginCubit.navigation.listen((event) {
-      switch(event){
+      switch (event) {
         case NavigateToHomeScreen():
-          Navigator.pushNamedAndRemoveUntil(context, Routes.mainLayoutScreen, (route) => false);
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            Routes.mainLayoutScreen,
+            (route) => false,
+          );
         case NavigateToRegisterScreen():
           Navigator.pushNamed(context, Routes.registerScreen);
         case NavigateToForgetPasswordScreen():
           Navigator.pushNamed(context, Routes.forgetPasswordScreen);
+        case ShowFailDialog():
+          Navigator.pop(context);
+          AppDialogs.errorDialog(
+            context: context,
+            title: "Login Failed",
+            message: event.message,
+          );
+        case ShowLoadingDialog():
+          AppDialogs.loadingDialog(
+            context: context,
+            loadingMessage: AppKeywords.pleaseWait,
+          );
       }
     });
     super.initState();
@@ -56,7 +72,7 @@ class _LoginScreenState extends State<LoginScreen> {
         child: BlocProvider.value(
           value: loginCubit,
           child: BlocBuilder<LoginCubit, LoginStates>(
-            builder:(_, state) => Form(
+            builder: (_, state) => Form(
               key: formKey,
               child: Column(
                 spacing: 6,
@@ -85,7 +101,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         CustomTextFormField(
                           controller: emailController,
-                          validator: (value){
+                          validator: (value) {
                             return DataValidation.emailValidation(value!);
                           },
                           title: AppKeywords.email,
@@ -99,11 +115,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide(color: AppColors.darkTextMuted),
+                            borderSide: BorderSide(
+                              color: AppColors.darkTextMuted,
+                            ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide(color: AppColors.darkTextMuted),
+                            borderSide: BorderSide(
+                              color: AppColors.darkTextMuted,
+                            ),
                           ),
                           errorBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -134,7 +154,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               loginCubit.doAction(ChangeObscured());
                             },
                             icon: Icon(
-                              state.isObscured? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                              state.isObscured
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
                               color: AppColors.darkTextMuted,
                             ),
                           ),
@@ -143,11 +165,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide(color: AppColors.darkTextMuted),
+                            borderSide: BorderSide(
+                              color: AppColors.darkTextMuted,
+                            ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide(color: AppColors.darkTextMuted),
+                            borderSide: BorderSide(
+                              color: AppColors.darkTextMuted,
+                            ),
                           ),
                           errorBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -163,60 +189,51 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         Row(
                           children: List.generate(5, (index) {
-                            int strength = GetStrengthOfPassword.strength(state.password??"");
+                            int strength = GetStrengthOfPassword.strength(
+                              state.password ?? "",
+                            );
                             final isActive = index < strength;
 
                             return Expanded(
                               child: Container(
                                 height: 4.h,
-                                margin: EdgeInsets.only(right: index == 4 ? 0 : 3),
+                                margin: EdgeInsets.only(
+                                  right: index == 4 ? 0 : 3,
+                                ),
                                 color: isActive
                                     ? (strength <= 2
-                                    ? AppColors.error
-                                    : strength <= 4
-                                    ? AppColors.warning
-                                    : AppColors.success)
+                                          ? AppColors.error
+                                          : strength <= 4
+                                          ? AppColors.warning
+                                          : AppColors.success)
                                     : AppColors.darkTextSecondary,
                               ),
                             );
                           }),
                         ),
-                        if(state.password != null && state.password!.isNotEmpty)
+                        if (state.password != null &&
+                            state.password!.isNotEmpty)
                           passwordRequirements(
-                              hasUppercase: GetStrengthOfPassword.hasUppercase(state.password!),
-                              hasLowercase: GetStrengthOfPassword.hasLowercase(state.password!),
-                              hasDigit: GetStrengthOfPassword.hasDigit(state.password!),
-                              hasSpecialCharacter: GetStrengthOfPassword.hasSpecialCharacter(state.password!),
-                              hasMinLength: GetStrengthOfPassword.hasMinLength(state.password!)
+                            hasUppercase: GetStrengthOfPassword.hasUppercase(
+                              state.password!,
+                            ),
+                            hasLowercase: GetStrengthOfPassword.hasLowercase(
+                              state.password!,
+                            ),
+                            hasDigit: GetStrengthOfPassword.hasDigit(
+                              state.password!,
+                            ),
+                            hasSpecialCharacter:
+                                GetStrengthOfPassword.hasSpecialCharacter(
+                                  state.password!,
+                                ),
+                            hasMinLength: GetStrengthOfPassword.hasMinLength(
+                              state.password!,
+                            ),
                           ),
                         Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            Row(
-                              children: [
-                                Checkbox(
-                                  value: state.reminderMe,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(4),
-                                  ),
-                                  activeColor: AppColors.primary,
-                                  checkColor: AppColors.white,
-                                  side: BorderSide(
-                                    color: AppColors.darkTextMuted,
-                                    width: 1,
-                                  ),
-                                  onChanged: (val) {
-                                    loginCubit.doAction(ChangeReminderMe());
-                                  },
-                                ),
-                                Text(
-                                  AppKeywords.reminderMe,
-                                  style: AppTextStyles.text14w400.copyWith(
-                                    fontSize: 14.sp,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Spacer(),
                             TextButton(
                               onPressed: () {
                                 loginCubit.doAction(GoToForgetPasswordScreen());
@@ -235,10 +252,18 @@ class _LoginScreenState extends State<LoginScreen> {
                           width: double.infinity,
                           child: FilledButton(
                             onPressed: () {
-                              if(formKey.currentState!.validate() && GetStrengthOfPassword.strength(state.password??"") == 5)
-                                {
-                                  loginCubit.doAction(GoToHomeScreen());
-                                }
+                              if (formKey.currentState!.validate() &&
+                                  GetStrengthOfPassword.strength(
+                                        state.password ?? "",
+                                      ) ==
+                                      5) {
+                                loginCubit.doAction(
+                                  LoginProcess(
+                                    email: emailController.text,
+                                    password: passwordController.text,
+                                  ),
+                                );
+                              }
                             },
                             style: FilledButton.styleFrom(
                               padding: EdgeInsets.all(16),
@@ -257,22 +282,25 @@ class _LoginScreenState extends State<LoginScreen> {
                       ],
                     ),
                   ),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      style: ElevatedButton.styleFrom(
-                        padding: EdgeInsets.all(16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadiusGeometry.circular(12),
-                        ),
-                      ),
-                      child: Text(
-                        AppKeywords.goAsAGuest,
-                        style: AppTextStyles.text14w400.copyWith(fontSize: 14.sp),
-                      ),
-                    ),
-                  ),
+                  // Will be handle it later
+                  // SizedBox(
+                  //   width: double.infinity,
+                  //   child: ElevatedButton(
+                  //     onPressed: () {},
+                  //     style: ElevatedButton.styleFrom(
+                  //       padding: EdgeInsets.all(16),
+                  //       shape: RoundedRectangleBorder(
+                  //         borderRadius: BorderRadiusGeometry.circular(12),
+                  //       ),
+                  //     ),
+                  //     child: Text(
+                  //       AppKeywords.goAsAGuest,
+                  //       style: AppTextStyles.text14w400.copyWith(
+                  //         fontSize: 14.sp,
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
             ),
@@ -310,4 +338,3 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 }
-

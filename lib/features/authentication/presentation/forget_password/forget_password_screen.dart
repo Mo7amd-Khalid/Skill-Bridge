@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:skill_bridge/core/di/di.dart';
+import 'package:skill_bridge/core/routes/routes.dart';
 import 'package:skill_bridge/features/authentication/presentation/forget_password/cubit/cubit.dart';
 import '../../../../core/const/keywords.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../shared_widgets/app_dialogs.dart';
 import '../../../shared_widgets/custom_textFormField.dart';
 import '../../../shared_widgets/logo_widget.dart';
 import '../../../validation/data_validation.dart';
@@ -35,6 +37,35 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   }
 
   ForgetPasswordCubit forgetPasswordCubit = getIt();
+
+  @override
+  void initState() {
+    forgetPasswordCubit.navigation.listen((event) {
+      switch(event) {
+        case NavigateToLoginScreen():
+          Navigator.pushNamedAndRemoveUntil(context, Routes.loginScreen, (route) => false,);
+        case ShowLoadingDialog():
+          AppDialogs.loadingDialog(context: context, loadingMessage: AppKeywords.pleaseWait);
+        case ShowSuccessDialog():
+          Navigator.pop(context);
+          AppDialogs.successDialog(
+            context: context,
+            title: event.title,
+            message: event.message,
+            buttonTitle: event.buttonTitle!,
+            onPressed: event.onPressed,
+          );
+        case ShowFailDialog():
+          Navigator.pop(context);
+          AppDialogs.errorDialog(
+            context: context,
+            title: event.title,
+            message: event.message,
+          );
+      }
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -110,64 +141,32 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                             ),
                           ),
                         ),
-                        if(state.waitForResendAgain!)
-                          Container(
-                          padding: EdgeInsets.all(12),
-                          margin: EdgeInsets.symmetric(horizontal: 12),
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: AppColors.darkSurface,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            spacing: 12,
-                            children: [
-                              Icon(Icons.info_outline_rounded, color: AppColors.secondary, size: 20.r,),
-                              Expanded(
-                                child: Text(
-                                    AppKeywords.messageForResendLink,
-                                 style: AppTextStyles.text12w400.copyWith(
-                                   height: 1.5
-                                 ),
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-
-                        state.waitForResendAgain!? Container(
-                          padding: EdgeInsets.all(16),
-                          margin: EdgeInsets.symmetric(horizontal: 12),
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: AppColors.primary,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Text(_formattedTime(state.reminderTime!), textAlign: TextAlign.center,),
-                        ) : SizedBox(
+                        SizedBox(
                           width: double.infinity,
                           child: FilledButton(
-                            onPressed: () {
-                              if(formKey.currentState!.validate())
-                                {
-                                  forgetPasswordCubit.doAction(WaitForResendLinkMode());
-                                }
-                            },
                             style: FilledButton.styleFrom(
+                              backgroundColor: state.timer != null && state.timer!.isActive ? AppColors.darkSurface : AppColors.primary,
                               padding: EdgeInsets.all(16),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadiusGeometry.circular(12),
                               ),
                             ),
-                            autofocus: false,
-                            child: Text(
-                              AppKeywords.sendResetLink,
+                            onPressed: (){
+                              if(state.timer == null)
+                              {
+                                if(formKey.currentState!.validate())
+                                  {
+                                    forgetPasswordCubit.doAction(SendResetPasswordEmail(email: emailController.text));
+                                  }
+                              }
+                            },
+                            child: state.timer != null && state.timer!.isActive ? Text(
+                              "Resend Again After: ${_formattedTime(state.reminderTime!)}",
                               style: AppTextStyles.text14w400.copyWith(
                                 fontSize: 14.sp,
                               ),
-                            ),
-                          ),
+                            ) :
+                            Text("Sent reset link", style: AppTextStyles.text14w400.copyWith(fontSize: 14.sp)),),
                         ),
                       ],
                     ),

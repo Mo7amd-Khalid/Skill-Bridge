@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "811523670840",
-    "project_id": "skillbridge-3aab3",
-    "storage_bucket": "skillbridge-3aab3.firebasestorage.app"
+    "project_number": "411575712820",
+    "project_id": "skill-bridge-84ffb",
+    "storage_bucket": "skill-bridge-84ffb.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:811523670840:android:fb9c0464396d487986b7cd",
+        "mobilesdk_app_id": "1:411575712820:android:34c6fce2aa815e2a99de61",
         "android_client_info": {
           "package_name": "com.example.skill_bridge"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyC11s74yIh1dEkT4FaK6kpPY8gPMqZ_IOE"
+          "current_key": "AIzaSyB9jszrPJClvizPM985s0JVe8TucbJ4f-g"
         }
       ],
       "services": {
